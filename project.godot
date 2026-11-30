@@ -2,6 +2,7 @@
 config_version=5
 
 [application]
+config/icon="res://icon.svg"
 config/name="NeonSurvivor"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.0", "GL Compatibility")
