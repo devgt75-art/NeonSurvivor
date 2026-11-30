@@ -1,0 +1,33 @@
+
+name: NeonSurvivor - Godot Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Godot Project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Project
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.6.1
+        uses: solarlabyrinth/action-setup-godot@v3
+        with:
+          version: 4.6.1-stable
+          export-templates: false
+
+      - name: Check Godot Version
+        run: godot --version
+
+      - name: Import and Validate Project
+        run: godot --headless --editor --path . --quit
